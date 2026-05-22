@@ -16,16 +16,23 @@ A real-time **American Sign Language (ASL)** interpreter that uses your webcam t
 - **Data collection mode** — capture your own training samples to improve accuracy
 - **Model training** — retrain the classifier on your own data
 - **Sentence builder** — combine recognized letters into words and sentences
-- **Simple GUI** built with Tkinter (included with Python on Windows)
+- **Modern web interface** — browser-based UI with real-time webcam feed
+- **Desktop GUI** also available (Tkinter, included with Python on Windows)
 
 ## Project Structure
 
 ```
 sign-language-interpreter/
+├── app.py                   # Flask web server (web frontend)
+├── templates/
+│   └── index.html           # Web UI page
+├── static/
+│   ├── css/style.css        # Web UI styles
+│   └── js/app.js            # Web UI logic + MediaPipe integration
 ├── src/
-│   ├── main.py              # Application entry point
-│   ├── gui.py               # Tkinter GUI
-│   ├── hand_detector.py     # MediaPipe hand detection
+│   ├── main.py              # Desktop GUI entry point
+│   ├── gui.py               # Tkinter desktop GUI
+│   ├── hand_detector.py     # MediaPipe hand detection (Python)
 │   ├── sign_classifier.py   # ML classifier (Random Forest)
 │   └── utils.py             # Data I/O helpers
 ├── scripts/
@@ -85,11 +92,18 @@ pip install -r requirements.txt
 
 ### Step 6 — Run the App
 
+**Option A — Web App (recommended):**
+```bash
+python app.py
+```
+Open your browser and go to **http://localhost:5000**
+
+**Option B — Desktop GUI:**
 ```bash
 python src/main.py
 ```
 
-The app will open and **start recognizing ASL signs immediately** using the pre-trained model.
+Both options **start recognizing ASL signs immediately** using the pre-trained model.
 
 ---
 
@@ -99,8 +113,8 @@ The app will open and **start recognizing ASL signs immediately** using the pre-
 
 The app comes with a **pre-trained model** — just install and run:
 
-1. Start the app (`python src/main.py`).
-2. Click **"Start Camera"**.
+1. Start the web app (`python app.py`) and open **http://localhost:5000** in your browser.
+2. Click **"Start Camera"** and allow webcam access.
 3. Show an ASL hand sign to your webcam.
 4. The predicted letter and confidence score appear on screen.
 5. Use the **sentence builder** buttons to form words.

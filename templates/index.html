@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASL Sign Language Interpreter</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- MediaPipe Hands -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3.1675466124/drawing_utils.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🤟 ASL Sign Language Interpreter</h1>
+                <p class="subtitle">Real-time American Sign Language Recognition</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left: Camera -->
+            <section class="camera-section">
+                <div class="camera-container">
+                    <video id="webcam" autoplay playsinline></video>
+                    <canvas id="output-canvas"></canvas>
+                    <div id="camera-overlay" class="camera-overlay">
+                        <span>Click "Start Camera" to begin</span>
+                    </div>
+                </div>
+                <div class="camera-controls">
+                    <button id="btn-start" class="btn btn-primary" onclick="startCamera()">
+                        <span class="icon">&#9654;</span> Start Camera
+                    </button>
+                    <button id="btn-stop" class="btn btn-danger" onclick="stopCamera()" disabled>
+                        <span class="icon">&#9724;</span> Stop Camera
+                    </button>
+                </div>
+            </section>
+
+            <!-- Right: Controls & Output -->
+            <aside class="controls-section">
+                <!-- Mode Tabs -->
+                <div class="mode-tabs">
+                    <button class="tab active" data-mode="recognize" onclick="switchMode('recognize')">
+                        Recognize
+                    </button>
+                    <button class="tab" data-mode="collect" onclick="switchMode('collect')">
+                        Collect Data
+                    </button>
+                </div>
+
+                <!-- Recognition Panel -->
+                <div id="panel-recognize" class="panel active">
+                    <div class="prediction-display">
+                        <div class="predicted-letter" id="predicted-letter">—</div>
+                        <div class="confidence-bar-container">
+                            <div class="confidence-bar" id="confidence-bar"></div>
+                        </div>
+                        <div class="confidence-text" id="confidence-text">Confidence: —</div>
+                    </div>
+
+                    <!-- Sentence Builder -->
+                    <div class="sentence-builder">
+                        <h3>Sentence Builder</h3>
+                        <div class="sentence-display" id="sentence-display">
+                            <span class="placeholder">Start signing to build a sentence...</span>
+                        </div>
+                        <div class="sentence-controls">
+                            <button class="btn btn-sm" onclick="addLetter()">Add Letter</button>
+                            <button class="btn btn-sm" onclick="addSpace()">Space</button>
+                            <button class="btn btn-sm" onclick="backspace()">&#9003; Back</button>
+                            <button class="btn btn-sm btn-danger" onclick="clearSentence()">Clear</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Collection Panel -->
+                <div id="panel-collect" class="panel">
+                    <div class="collect-controls">
+                        <h3>Collect Training Data</h3>
+                        <div class="letter-select">
+                            <label for="collect-letter">Letter:</label>
+                            <select id="collect-letter"></select>
+                        </div>
+                        <button class="btn btn-primary btn-block" onclick="captureSample()">
+                            Capture Sample
+                        </button>
+                        <div class="dataset-info" id="dataset-info">
+                            Loading...
+                        </div>
+                        <button class="btn btn-success btn-block" onclick="trainModel()">
+                            Train Model
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Status -->
+                <div class="status-bar">
+                    <div class="status-indicator" id="status-indicator"></div>
+                    <span id="status-text">Ready</span>
+                </div>
+            </aside>
+        </main>
+
+        <!-- ASL Reference -->
+        <section class="reference-section">
+            <h3>ASL Alphabet Reference</h3>
+            <p>Show these hand signs to your webcam for recognition. 
+                <a href="https://www.lifeprint.com/asl101/fingerspelling/fingerspelling.htm" target="_blank">
+                    Full ASL Chart &rarr;
+                </a>
+            </p>
+        </section>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
