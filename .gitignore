@@ -23,12 +23,11 @@ env/
 .DS_Store
 Thumbs.db
 
-# Data and model files (large files)
-data/*.csv
+# User-collected data (not the pre-generated data)
 data/*.pickle
-models/*.pickle
+
+# Extra model formats
 models/*.h5
-models/*.pkl
 
 # Logs
 *.log
